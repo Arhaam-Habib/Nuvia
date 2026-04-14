@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin & Hair Care AI Recommender</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-spa"></i> Skin & Hair Care AI</h1>
+            <p>Your personalized product recommendations</p>
+        </header>
+
+        <div class="quiz-container">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            
+            <form id="recommendationForm">
+                <!-- Skin Type Questions -->
+                <div class="question active" data-step="1">
+                    <h2>What's your skin type?</h2>
+                    <div class="options">
+                        <label class="option-card">
+                            <input type="radio" name="skinType" value="dry">
+                            <div class="option-content">
+                                <i class="fas fa-snowflake"></i>
+                                <span>Dry</span>
+                                <small>Feels tight, flaky, or rough</small>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="skinType" value="oily">
+                            <div class="option-content">
+                                <i class="fas fa-oil-can"></i>
+                                <span>Oily</span>
+                                <small>Shiny, large pores, acne-prone</small>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="skinType" value="combination">
+                            <div class="option-content">
+                                <i class="fas fa-balance-scale"></i>
+                                <span>Combination</span>
+                                <small>Oily T-zone, dry cheeks</small>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="skinType" value="normal">
+                            <div class="option-content">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Normal</span>
+                                <small>Balanced, few imperfections</small>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="skinType" value="sensitive">
+                            <div class="option-content">
+                                <i class="fas fa-heart"></i>
+                                <span>Sensitive</span>
+                                <small>Redness, irritation, reacts easily</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Skin Concerns -->
+                <div class="question" data-step="2">
+                    <h2>What skin concerns do you have?</h2>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="skinConcerns" value="acne"> Acne/Breakouts</label>
+                        <label><input type="checkbox" name="skinConcerns" value="aging"> Fine Lines/Wrinkles</label>
+                        <label><input type="checkbox" name="skinConcerns" value="darkspots"> Dark Spots</label>
+                        <label><input type="checkbox" name="skinConcerns" value="pores"> Enlarged Pores</label>
+                        <label><input type="checkbox" name="skinConcerns" value="redness"> Redness</label>
+                        <label><input type="checkbox" name="skinConcerns" value="none"> None</label>
+                    </div>
+                </div>
+
+                <!-- Hair Type -->
+                <div class="question" data-step="3">
+                    <h2>What's your hair type?</h2>
+                    <div class="options">
+                        <label class="option-card">
+                            <input type="radio" name="hairType" value="straight">
+                            <div class="option-content">
+                                <i class="fas fa-minus"></i>
+                                <span>Straight</span>
+                                <small>Smooth, fine to thick</small>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="hairType" value="wavy">
+                            <div class="option-content">
+                                <i class="fas fa-wave-square"></i>
+                                <span>Wavy</span>
+                                <small>Loose S-shape waves</small>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="hairType" value="curly">
+                            <div class="option-content">
+                                <i class="fas fa-spiral"></i>
+                                <span>Curly</span>
+                                <small>Defined curls</small>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="hairType" value="coily">
+                            <div class="option-content">
+                                <i class="fas fa-coins"></i>
+                                <span>Coily/Kinky</span>
+                                <small>Tight curls or coils</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Hair Concerns -->
+                <div class="question" data-step="4">
+                    <h2>What hair concerns do you have?</h2>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="hairConcerns" value="dryness"> Dryness</label>
+                        <label><input type="checkbox" name="hairConcerns" value="dandruff"> Dandruff</label>
+                        <label><input type="checkbox" name="hairConcerns" value="hairloss"> Hair Loss</label>
+                        <label><input type="checkbox" name="hairConcerns" value="frizz"> Frizz</label>
+                        <label><input type="checkbox" name="hairConcerns" value="damage"> Damage/Breakage</label>
+                        <label><input type="checkbox" name="hairConcerns" value="none"> None</label>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="results hidden" id="results">
+                    <h2><i class="fas fa-magic"></i> Your Personalized Recommendations</h2>
+                    <div id="skinRecommendations"></div>
+                    <div id="hairRecommendations"></div>
+                    <button type="button" class="btn restart" onclick="restartQuiz()">Take Quiz Again</button>
+                </div>
+            </form>
+
+            <div class="navigation">
+                <button type="button" class="btn prev" onclick="previousStep()" id="prevBtn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                <button type="button" class="btn next" onclick="nextStep()">Next <i class="fas fa-chevron-right"></i></button>
+                <button type="submit" class="btn submit hidden" onclick="showResults(event)">Get Recommendations <i class="fas fa-sparkles"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
